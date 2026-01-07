@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR - OMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <script src="error-handler.js"></script>
+    <script src="auth.js"></script>
+    <script src="main.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <img src="../assets/images/logo.png" alt="Logo" class="logo">
+        <h1>Office Management System</h1>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="../dashboard.html">Dashboard</a></li>
+                <li><a href="operations.html">Operations</a></li>
+                <li><a href="hr.html" class="active">HR</a></li>
+                <li><a href="finance.html">Finance</a></li>
+                <li><a href="approvals.html">Approvals</a></li>
+                <li><a href="reports.html">Reports</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <h2>Attendance & Labor Payroll</h2>
+        <p>Track employee attendance and manage payroll below.</p>
+
+        <!-- Attendance & Payroll Table -->
+        <table id="hrTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee</th>
+                    <th>Attendance</th>
+                    <th>Salary ($)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>John Doe</td>
+                    <td class="attendance">Present</td>
+                    <td>2000</td>
+                    <td>
+                        <button class="toggleAttendance">Toggle Attendance</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Jane Smith</td>
+                    <td class="attendance">Absent</td>
+                    <td>1800</td>
+                    <td>
+                        <button class="toggleAttendance">Toggle Attendance</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Demo Calculate Payroll -->
+        <button id="calculatePayrollBtn">Calculate Total Payroll</button>
+        <p id="totalPayroll" style="margin-top:10px; font-weight:bold;"></p>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Office Management System. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../assets/js/hr.js"></script>
+</body>
+</html>

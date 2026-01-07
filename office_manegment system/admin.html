@@ -1,0 +1,376 @@
+<!-- file name: admin.html -->
+[file content begin]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - OMS Admin</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="error-handler.js"></script>
+    <script src="auth.js"></script>
+    <script src="main.js"></script>
+</head>
+<body>
+    <!-- Header will be loaded by main.js -->
+    <div id="header"></div>
+    <div id="sidebar"></div>
+
+    <main class="dashboard-main">
+        <div class="admin-header">
+            <h1><i class="fas fa-users-cog"></i> User Management</h1>
+            <p>Manage users, roles, and permissions</p>
+        </div>
+
+        <!-- Permission check -->
+        <div id="permissionMessage" style="display: none;" class="alert alert-warning">
+            You need Super Administrator privileges to access this section.
+        </div>
+
+        <!-- Admin Dashboard (only visible to super admin) -->
+        <div id="adminDashboard" class="admin-dashboard">
+            <!-- Quick Stats -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="activeUsers">0</h3>
+                        <p>Active Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-tag"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalRoles">0</h3>
+                        <p>Roles</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="todayLogins">0</h3>
+                        <p>Today's Logins</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="users">Users</button>
+                <button class="admin-tab" data-tab="roles">Roles & Permissions</button>
+                <button class="admin-tab" data-tab="audit">Audit Logs</button>
+                <button class="admin-tab" data-tab="settings">System Settings</button>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="usersTab" class="admin-tab-content active">
+                <div class="tab-header">
+                    <h2><i class="fas fa-user-friends"></i> Manage Users</h2>
+                    <button id="addUserBtn" class="primary-btn">
+                        <i class="fas fa-user-plus"></i> Add New User
+                    </button>
+                </div>
+
+                <div class="user-filters">
+                    <input type="text" id="userSearch" placeholder="Search users..." class="search-input">
+                    <select id="filterRole" class="filter-select">
+                        <option value="all">All Roles</option>
+                        <option value="super_admin">Super Admin</option>
+                        <option value="md">Managing Director</option>
+                        <option value="dmd">Deputy MD</option>
+                        <option value="department_head">Department Head</option>
+                        <option value="finance_manager">Finance Manager</option>
+                        <option value="hr_manager">HR Manager</option>
+                        <option value="operations_manager">Operations Manager</option>
+                        <option value="supervisor">Supervisor</option>
+                        <option value="employee">Employee</option>
+                        <option value="viewer">Viewer</option>
+                    </select>
+                    <select id="filterStatus" class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Roles Tab -->
+            <div id="rolesTab" class="admin-tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-user-tag"></i> Roles & Permissions</h2>
+                    <button id="addRoleBtn" class="primary-btn">
+                        <i class="fas fa-plus-circle"></i> Create Role
+                    </button>
+                </div>
+
+                <div class="roles-grid">
+                    <!-- Roles will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Audit Logs Tab -->
+            <div id="auditTab" class="admin-tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Audit Logs</h2>
+                    <button id="exportLogsBtn" class="secondary-btn">
+                        <i class="fas fa-download"></i> Export Logs
+                    </button>
+                </div>
+
+                <div class="audit-filters">
+                    <input type="date" id="auditDateFrom" class="filter-select">
+                    <input type="date" id="auditDateTo" class="filter-select">
+                    <select id="auditActionType" class="filter-select">
+                        <option value="all">All Actions</option>
+                        <option value="LOGIN">Login</option>
+                        <option value="LOGOUT">Logout</option>
+                        <option value="CREATE">Create</option>
+                        <option value="UPDATE">Update</option>
+                        <option value="DELETE">Delete</option>
+                        <option value="APPROVE">Approve</option>
+                        <option value="REJECT">Reject</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table id="auditTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTableBody">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settingsTab" class="admin-tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-cog"></i> System Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3><i class="fas fa-lock"></i> Security Settings</h3>
+                        <div class="setting-option">
+                            <label>
+                                <input type="checkbox" id="enable2FA">
+                                Enable Two-Factor Authentication
+                            </label>
+                        </div>
+                        <div class="setting-option">
+                            <label>
+                                <input type="checkbox" id="sessionTimeout">
+                                Enable Session Timeout (30 minutes)
+                            </label>
+                        </div>
+                        <div class="setting-option">
+                            <label>Password Policy</label>
+                            <select id="passwordPolicy" class="form-control">
+                                <option value="low">Low (6+ characters)</option>
+                                <option value="medium" selected>Medium (8+ chars, mixed case)</option>
+                                <option value="high">High (12+ chars, special chars)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+                        <div class="setting-option">
+                            <label>
+                                <input type="checkbox" id="emailNotifications" checked>
+                                Email Notifications
+                            </label>
+                        </div>
+                        <div class="setting-option">
+                            <label>
+                                <input type="checkbox" id="approvalNotifications" checked>
+                                Approval Notifications
+                            </label>
+                        </div>
+                        <div class="setting-option">
+                            <label>
+                                <input type="checkbox" id="reportNotifications">
+                                Daily Report Notifications
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3><i class="fas fa-chart-bar"></i> System Limits</h3>
+                        <div class="setting-option">
+                            <label>Max File Upload Size (MB)</label>
+                            <input type="number" id="maxFileSize" value="10" min="1" max="100" class="form-control">
+                        </div>
+                        <div class="setting-option">
+                            <label>Session Duration (hours)</label>
+                            <input type="number" id="sessionDuration" value="8" min="1" max="24" class="form-control">
+                        </div>
+                        <div class="setting-option">
+                            <label>Login Attempts Before Lock</label>
+                            <input type="number" id="maxLoginAttempts" value="5" min="1" max="10" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button id="saveSettingsBtn" class="primary-btn">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                    <button id="resetSettingsBtn" class="secondary-btn">
+                        <i class="fas fa-undo"></i> Reset to Defaults
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- Modals -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="userModalTitle">Add New User</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userName">Full Name *</label>
+                            <input type="text" id="userName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email *</label>
+                            <input type="email" id="userEmail" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userUsername">Username *</label>
+                            <input type="text" id="userUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userPassword">Password *</label>
+                            <input type="password" id="userPassword" required>
+                            <small>Minimum 8 characters</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userRole">Role *</label>
+                            <select id="userRole" required>
+                                <option value="">Select Role</option>
+                                <option value="super_admin">Super Administrator</option>
+                                <option value="md">Managing Director</option>
+                                <option value="dmd">Deputy Managing Director</option>
+                                <option value="department_head">Department Head</option>
+                                <option value="finance_manager">Finance Manager</option>
+                                <option value="hr_manager">HR Manager</option>
+                                <option value="operations_manager">Operations Manager</option>
+                                <option value="supervisor">Supervisor</option>
+                                <option value="employee">Employee</option>
+                                <option value="viewer">Viewer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="userDepartment">Department</label>
+                            <select id="userDepartment">
+                                <option value="">Select Department</option>
+                                <option value="Management">Management</option>
+                                <option value="Finance">Finance</option>
+                                <option value="HR">Human Resources</option>
+                                <option value="Operations">Operations</option>
+                                <option value="IT">IT Department</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Sales">Sales</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userStatus">Status</label>
+                        <select id="userStatus">
+                            <option value="active" selected>Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="secondary-btn cancel-btn">Cancel</button>
+                        <button type="submit" class="primary-btn">Save User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Modal -->
+    <div id="roleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Role</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Role form will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/admin.js"></script>
+</body>
+</html>
+[file content end]

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations - OMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/operations.css">
+    <script src="error-handler.js"></script>
+    <script src="auth.js"></script>
+    <script src="main.js"></script>
+    <!-- Add Print CSS -->
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { font-size: 12pt; }
+            .approval-form { page-break-inside: avoid; }
+            .print-header {
+                text-align: center;
+                border-bottom: 2px solid #000;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header no-print">
+        <img src="../assets/images/logo.png" alt="Logo" class="logo">
+        <h1>Office Management System</h1>
+    </header>
+
+    <aside class="sidebar no-print">
+        <nav>
+            <ul>
+                <li><a href="../dashboard.html">Dashboard</a></li>
+                <li><a href="operations.html" class="active">Operations</a></li>
+                <li><a href="hr.html">HR</a></li>
+                <li><a href="finance.html">Finance</a></li>
+                <li><a href="approvals.html">Approvals</a></li>
+                <li><a href="reports.html">Reports</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main">
+        <div class="header-action no-print">
+            <h2>Daily Payment Requests</h2>
+            <button id="addRequestBtn" class="primary-btn">+ New Request</button>
+        </div>
+        
+        <table id="paymentTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Project</th>
+                    <th>Sector</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Approval Stage</th>
+                    <th class="no-print">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="requestTableBody">
+                <!-- Dynamic content will be loaded here -->
+            </tbody>
+        </table>
+    </main>
+
+    <!-- Payment Request Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Submit Payment Request</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="paymentForm">
+                <div class="input-grid">
+                    <div class="field">
+                        <label>Project Name</label>
+                        <input type="text" id="projName" required>
+                    </div>
+                    <div class="field">
+                        <label>Sector</label>
+                        <select id="projSector" required>
+                            <option value="">Select Sector</option>
+                            <option value="Construction">Construction</option>
+                            <option value="Electromechanical">Electromechanical</option>
+                            <option value="Solar">Solar</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Vendor/Supplier</label>
+                        <input type="text" id="vendorName" required>
+                    </div>
+                    <div class="field">
+                        <label>Request Date</label>
+                        <input type="date" id="requestDate" required>
+                    </div>
+                    <div class="field">
+                        <label>Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                </div>
+
+                <h4>Items Details</h4>
+                <table id="itemsTable">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsBody">
+                        <tr>
+                            <td><input type="text" class="item-desc" required></td>
+                            <td><input type="number" class="item-qty" value="1" min="1" required></td>
+                            <td><input type="number" class="item-price" value="0" step="0.01" required></td>
+                            <td class="item-subtotal">$0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" id="addRowBtn" class="secondary-btn">Add Row</button>
+
+                <div class="input-grid">
+                    <div class="field">
+                        <label>Purpose/Justification</label>
+                        <textarea id="purpose" rows="3" required></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Supporting Documents</label>
+                        <input type="file" id="supportingDocs" multiple>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="grand-total-wrapper">
+                        <strong>Grand Total: <span id="grandTotalText">$0.00</span></strong>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="secondary-btn" onclick="previewForm()">Preview</button>
+                        <button type="submit" class="save-btn">Submit for Approval</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Approval Modal -->
+    <div id="approvalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Approve Payment Request</h3>
+                <span class="close-btn approval-close">&times;</span>
+            </div>
+            <div id="approvalContent">
+                <!-- Approval content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Preview Modal -->
+    <div id="printPreviewModal" class="modal">
+        <div class="modal-content print-preview">
+            <div class="modal-header no-print">
+                <h3>Print Preview</h3>
+                <span class="close-btn print-close">&times;</span>
+            </div>
+            <div id="printContent">
+                <!-- Print content will be loaded here -->
+            </div>
+            <div class="modal-footer no-print">
+                <button onclick="window.print()" class="primary-btn">Print</button>
+                <button onclick="closePrintPreview()" class="secondary-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/operations.js"></script>
+</body>
+</html>

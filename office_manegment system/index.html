@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Required Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <!-- Page Title -->
+    <title>Office Management System - Login</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/images/logo/favicon.png" type="image/x-icon">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/animate-3.7.0.css">
+    <link rel="stylesheet" href="assets/css/font-awesome-4.7.0.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-4.1.3.min.css">
+    <link rel="stylesheet" href="assets/css/owl-carousel.min.css">
+    <link rel="stylesheet" href="assets/css/jquery.datetimepicker.min.css">
+    <link rel="stylesheet" href="assets/css/linearicons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="error-handler.js"></script>
+    <script src="auth.js"></script>
+    <script src="main.js"></script>
+    
+    <!-- Custom CSS for Login -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .login-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #1a73e8, #0d47a1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header .logo {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 15px;
+            border-radius: 50%;
+            padding: 10px;
+            background: #f8f9fa;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .login-header .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .login-header h2 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .login-header p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .form-group label i {
+            margin-right: 8px;
+            color: #1a73e8;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+            outline: none;
+            background-color: white;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 40px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .role-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 16px 12px;
+            appearance: none;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .checkbox {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #5a6268;
+        }
+        
+        .checkbox input {
+            margin-right: 8px;
+            width: 18px;
+            height: 18px;
+            accent-color: #1a73e8;
+        }
+        
+        .forgot-link {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-link:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #1a73e8, #0d47a1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(26, 115, 232, 0.3);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .demo-credentials {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid #1a73e8;
+        }
+        
+        .demo-credentials h4 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        
+        .demo-credentials p {
+            color: #5a6268;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            min-height: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .version {
+            color: #95a5a6;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        
+        .system-tagline {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+            
+            .login-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader Starts -->
+    <div class="preloader">
+        <div class="spinner"></div>
+    </div>
+    <!-- Preloader End -->
+
+    <!-- Header Area Starts -->
+    <header class="header-area">
+        <div id="header">
+            <div class="container">
+                <div class="row align-items-center justify-content-between d-flex">
+                    <div id="logo">
+                        <a href="index.php"></a>
+                    </div>
+                    <nav id="nav-menu-container">
+                        <ul class="nav-menu">
+                            <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                            <li><a href="#"><i class="fas fa-headset"></i> Support</a></li>
+                        </ul>
+                    </nav><!-- #nav-menu-container -->
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Header Area End -->
+
+    <!-- Login Area Starts -->
+    <section class="login-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8">
+                    <div class="login-container">
+                        <div class="login-card">
+                            <div class="login-header">
+                                <img src="assets/images/logo.png" alt="Logo" class="logo">
+                                <h2>Office Management System</h2>
+                                <p>Sign in to your account</p>
+                            </div>
+                            
+                            <form id="loginForm">
+                                <div class="form-group">
+                                    <label for="username">
+                                        <i class="fas fa-user"></i> Username
+                                    </label>
+                                    <input type="text" id="username" placeholder="Enter your username" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="password">
+                                        <i class="fas fa-lock"></i> Password
+                                    </label>
+                                    <input type="password" id="password" placeholder="Enter your password" required>
+                                    <div class="password-toggle">
+                                        <i class="fas fa-eye" id="togglePassword"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="role">
+                                        <i class="fas fa-user-tag"></i> Login As
+                                    </label>
+                                    <select id="role" class="role-select">
+                                        <option value="">Select Role</option>
+                                        <option value="employee">Employee</option>
+                                        <option value="supervisor">Supervisor</option>
+                                        <option value="operations_manager">Operations Manager</option>
+                                        <option value="hr_manager">HR Manager</option>
+                                        <option value="finance_manager">Finance Manager</option>
+                                        <option value="department_head">Department Head</option>
+                                        <option value="dmd">Deputy Managing Director</option>
+                                        <option value="md">Managing Director</option>
+                                        <option value="super_admin">System Administrator</option>
+                                        <option value="viewer">Viewer/Analyst</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-options">
+                                    <label class="checkbox">
+                                        <input type="checkbox" id="rememberMe">
+                                        <span>Remember me</span>
+                                    </label>
+                                    <a href="#" class="forgot-link">Forgot password?</a>
+                                </div>
+                                
+                                <button type="submit" class="login-btn">
+                                    <i class="fas fa-sign-in-alt"></i> Sign In
+                                </button>
+                                
+                                <div class="demo-credentials">
+                                    <h4>Demo Credentials:</h4>
+                                    <p><strong>Super Admin:</strong> superadmin / admin123</p>
+                                    <p><strong>MD:</strong> md / md123</p>
+                                    <p><strong>Employee:</strong> employee / emp123</p>
+                                </div>
+                            </form>
+                            
+                            <div class="login-footer">
+                                <p id="errorMsg" class="error-message"></p>
+                                <p class="version">Version 2.0 | Role-Based Access Control</p>
+                                <div class="system-tagline">
+                                    <p><i class="fas fa-shield-alt"></i> Secure Access | Role-Based Permissions | Enterprise Grade</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Login Area End -->
+
+    <!-- Footer Area Starts -->
+    <footer class="footer-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="footer-text text-center">
+                        <p>&copy; 2025 Office Management System. All rights reserved.</p>
+                        <p>Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> for enterprise productivity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Area End -->
+
+    <!-- Javascript -->
+    <script src="assets/js/vendor/jquery-2.2.4.min.js"></script>
+    <script src="assets/js/vendor/bootstrap-4.1.3.min.js"></script>
+    <script src="assets/js/vendor/wow.min.js"></script>
+    <script src="assets/js/vendor/owl-carousel.min.js"></script>
+    <script src="assets/js/vendor/jquery.datetimepicker.full.min.js"></script>
+    <script src="assets/js/vendor/jquery.nice-select.min.js"></script>
+    <script src="assets/js/vendor/superfish.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    
+    <!-- Login Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password visibility toggle
+            const togglePassword = document.querySelector('#togglePassword');
+            const password = document.querySelector('#password');
+            
+            if (togglePassword) {
+                togglePassword.addEventListener('click', function() {
+                    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                    password.setAttribute('type', type);
+                    this.classList.toggle('fa-eye');
+                    this.classList.toggle('fa-eye-slash');
+                });
+            }
+            
+            // Form submission
+            const loginForm = document.getElementById('loginForm');
+            const errorMsg = document.getElementById('errorMsg');
+            
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const username = document.getElementById('username').value.trim();
+                    const password = document.getElementById('password').value;
+                    const role = document.getElementById('role').value;
+                    
+                    // Clear previous error
+                    errorMsg.textContent = '';
+                    
+                    // Basic validation
+                    if (!username || !password || !role) {
+                        errorMsg.textContent = 'Please fill in all fields before submitting.';
+                        return;
+                    }
+                    
+                    // Simulate login process
+                    errorMsg.textContent = 'Authenticating...';
+                    errorMsg.style.color = '#3498db';
+                    
+                    // Simulate API call delay
+                    setTimeout(() => {
+                        // Demo credentials check
+                        const demoCredentials = {
+                            'superadmin': { password: 'admin123', role: 'super_admin' },
+                            'md': { password: 'md123', role: 'md' },
+                            'employee': { password: 'emp123', role: 'employee' }
+                        };
+                        
+                        if (demoCredentials[username] && 
+                            demoCredentials[username].password === password && 
+                            demoCredentials[username].role === role) {
+                            
+                            errorMsg.textContent = 'Login successful! Redirecting...';
+                            errorMsg.style.color = '#2ecc71';
+                            
+                            // Redirect after successful login
+                            setTimeout(() => {
+                                window.location.href = 'dashboard.html';
+                            }, 1000);
+                            
+                        } else {
+                            errorMsg.textContent = 'Invalid credentials. Please try again.';
+                            errorMsg.style.color = '#e74c3c';
+                        }
+                    }, 1500);
+                });
+            }
+            
+            // Preloader
+            $(window).on('load', function() {
+                $('.preloader').fadeOut('slow');
+            });
+            
+            // Animate elements on scroll
+            new WOW().init();
+        });
+    </script>
+</body>
+
+</html>

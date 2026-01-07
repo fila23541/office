@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Processing | Office Management System</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Component -->
+        <div id="header-container"></div>
+
+        <div class="main-content">
+            <!-- Sidebar Component -->
+            <div id="sidebar-container"></div>
+
+            <!-- Main Finance Content -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1><i class="fas fa-money-bill-wave"></i> Finance Processing</h1>
+                    <p class="page-description">Manage payment approvals, budgets, and financial workflows</p>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card bg-primary">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Pending Approvals</h3>
+                            <p class="card-value">12</p>
+                            <p class="card-subtitle">Requires attention</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card bg-success">
+                        <div class="card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Approved This Month</h3>
+                            <p class="card-value">48</p>
+                            <p class="card-subtitle">Payments processed</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card bg-warning">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Monthly Budget</h3>
+                            <p class="card-value">$84,500</p>
+                            <p class="card-subtitle">75% utilized</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card bg-info">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Transactions</h3>
+                            <p class="card-value">327</p>
+                            <p class="card-subtitle">This fiscal year</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finance Dashboard -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Financial Overview</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-primary" id="new-payment-btn">
+                                <i class="fas fa-plus"></i> New Payment Request
+                            </button>
+                            <button class="btn btn-outline" id="generate-report-btn">
+                                <i class="fas fa-download"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <!-- Budget Status Chart -->
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>Budget Utilization</h3>
+                                <select class="form-select" id="budget-period">
+                                    <option value="monthly">This Month</option>
+                                    <option value="quarterly">This Quarter</option>
+                                    <option value="yearly">This Year</option>
+                                </select>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="budgetChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Status Chart -->
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>Payment Status</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="paymentChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Approvals Section -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Pending Payment Approvals</h2>
+                        <div class="section-actions">
+                            <div class="filter-group">
+                                <label for="filter-department">Filter by:</label>
+                                <select class="form-select" id="filter-department">
+                                    <option value="all">All Departments</option>
+                                    <option value="operations">Operations</option>
+                                    <option value="hr">Human Resources</option>
+                                    <option value="it">IT Department</option>
+                                    <option value="marketing">Marketing</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Description</th>
+                                        <th>Department</th>
+                                        <th>Requested By</th>
+                                        <th>Amount</th>
+                                        <th>Date Submitted</th>
+                                        <th>Priority</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pending-payments-table">
+                                    <!-- Data will be loaded by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer">
+                            <div class="table-info">
+                                Showing 12 of 12 pending payments
+                            </div>
+                            <div class="table-actions">
+                                <button class="btn btn-outline" id="view-all-pending">
+                                    View All Pending
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Recent Transactions</h2>
+                        <div class="section-actions">
+                            <div class="filter-group">
+                                <label for="filter-status">Status:</label>
+                                <select class="form-select" id="filter-status">
+                                    <option value="all">All Statuses</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Vendor/Payee</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Approved By</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactions-table">
+                                    <!-- Data will be loaded by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer">
+                            <div class="table-info">
+                                Showing 10 of 327 transactions
+                            </div>
+                            <div class="table-actions">
+                                <button class="btn btn-outline" id="view-all-transactions">
+                                    View All Transactions
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Component -->
+        <div id="footer-container"></div>
+    </div>
+
+    <!-- New Payment Request Modal -->
+    <div class="modal" id="new-payment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Payment Request</h3>
+                <button class="modal-close" id="close-payment-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="new-payment-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="payment-description">Description</label>
+                            <input type="text" id="payment-description" class="form-control" required placeholder="Enter payment description">
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-amount">Amount ($)</label>
+                            <input type="number" id="payment-amount" class="form-control" required min="1" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="payment-category">Category</label>
+                            <select id="payment-category" class="form-control" required>
+                                <option value="">Select category</option>
+                                <option value="supplies">Office Supplies</option>
+                                <option value="services">Professional Services</option>
+                                <option value="software">Software/Subscriptions</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="travel">Travel & Expenses</option>
+                                <option value="salaries">Salaries & Benefits</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-department">Department</label>
+                            <select id="payment-department" class="form-control" required>
+                                <option value="">Select department</option>
+                                <option value="operations">Operations</option>
+                                <option value="hr">Human Resources</option>
+                                <option value="finance">Finance</option>
+                                <option value="it">IT Department</option>
+                                <option value="marketing">Marketing</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment-vendor">Vendor/Payee</label>
+                        <input type="text" id="payment-vendor" class="form-control" required placeholder="Enter vendor/payee name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment-notes">Notes/Justification</label>
+                        <textarea id="payment-notes" class="form-control" rows="3" placeholder="Add any notes or justification for this payment"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment-attachment">Attach Supporting Document</label>
+                        <input type="file" id="payment-attachment" class="form-control">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancel-payment">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit for Approval</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/finance.js"></script>
+</body>
+</html>

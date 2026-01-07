@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Office Management System</title>
+
+    <script src="error-handler.js"></script>
+    <script src="auth.js"></script>
+    <script src="main.js"></script>
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    
+    <style>
+        /* Fallback styles if external CSS fails */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f8f9fa; 
+        }
+        .preloader { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: white; 
+            z-index: 9999; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .spinner { 
+            width: 50px; 
+            height: 50px; 
+            border: 5px solid #f3f3f3; 
+            border-top: 5px solid #1a73e8; 
+            border-radius: 50%; 
+            animation: spin 1s linear infinite; 
+        }
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header-area">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-8">
+                    <div id="logo">
+                        <a href="dashboard.html" style="display: flex; align-items: center; text-decoration: none;">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #1a73e8, #0d47a1); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <i class="fas fa-building" style="color: white; font-size: 1.2rem;"></i>
+                            </div>
+                            <span style="font-size: 1.5rem; font-weight: 700; color: #2c3e50;">Office Management System</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-4 text-right">
+                    <div class="header-right">
+                        <div class="notification-icon" style="display: inline-block; margin-right: 20px; position: relative; cursor: pointer;">
+                            <i class="fas fa-bell" style="font-size: 1.2rem; color: #5a6268;"></i>
+                            <span style="position: absolute; top: -8px; right: -8px; background: #e74c3c; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center;">3</span>
+                        </div>
+                        <div class="user-profile dropdown" style="display: inline-block;">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="display: flex; align-items: center; text-decoration: none;">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px;">
+                                    <i class="fas fa-user" style="color: white;"></i>
+                                </div>
+                                <span style="color: #2c3e50; font-weight: 600; margin-right: 8px;">John Doe</span>
+                                <i class="fas fa-caret-down" style="color: #5a6268;"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user"></i> My Profile
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-cog"></i> Settings
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="index.html">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar-area">
+        <nav class="sidebar-nav">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/operations.html" class="nav-link">
+                        <i class="fas fa-cogs"></i>
+                        <span>Operations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/hr.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span>Human Resources</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/finance.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Finance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/approvals.html" class="nav-link">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Approvals</span>
+                        <span class="pending-count">5</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/reports.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container-fluid">
+            <!-- Welcome Section -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="dashboard-welcome animate__animated animate__fadeIn">
+                        <h1><i class="fas fa-hand-wave"></i> Welcome to Office Management System</h1>
+                        <p class="welcome-text">You are logged in as <strong>System Administrator</strong>. Last login: Today, 10:30 AM</p>
+                        
+                        <div class="quick-stats">
+                            <div class="stat-card">
+                                <i class="fas fa-tasks stat-icon"></i>
+                                <h3>12</h3>
+                                <p>Pending Tasks</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-clock stat-icon"></i>
+                                <h3>5</h3>
+                                <p>Approvals Needed</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-calendar-check stat-icon"></i>
+                                <h3>8</h3>
+                                <p>Today's Meetings</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-chart-line stat-icon"></i>
+                                <h3>95%</h3>
+                                <p>System Performance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Modules -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="dashboard-section animate__animated animate__fadeInUp">
+                        <h2><i class="fas fa-th-large"></i> System Modules</h2>
+                        <p class="section-description">Select a module below to begin:</p>
+                        
+                        <div class="module-grid">
+                            <a href="pages/operations.html" class="module-card">
+                                <div class="module-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <h3>Operations</h3>
+                                <p>Manage daily operations, workflow, and processes</p>
+                                <div class="module-stats">
+                                    <span><i class="fas fa-tasks"></i> 15 Active</span>
+                                </div>
+                            </a>
+                            
+                            <a href="pages/hr.html" class="module-card">
+                                <div class="module-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3>Human Resources</h3>
+                                <p>Employee management, payroll, and HR operations</p>
+                                <div class="module-stats">
+                                    <span><i class="fas fa-user-plus"></i> 3 New Hires</span>
+                                </div>
+                            </a>
+                            
+                            <a href="pages/finance.html" class="module-card">
+                                <div class="module-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>Finance</h3>
+                                <p>Financial tracking, budgeting, and expense management</p>
+                                <div class="module-stats">
+                                    <span><i class="fas fa-dollar-sign"></i> $45K Budget</span>
+                                </div>
+                            </a>
+                            
+                            <a href="pages/approvals.html" class="module-card">
+                                <div class="module-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h3>Approvals</h3>
+                                <p>Review and approve requests, documents, and workflows</p>
+                                <div class="module-stats">
+                                    <span class="pending-alert"><i class="fas fa-clock"></i> 5 Pending</span>
+                                </div>
+                            </a>
+                            
+                            <a href="pages/reports.html" class="module-card">
+                                <div class="module-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <h3>Reports</h3>
+                                <p>Generate analytics, insights, and performance reports</p>
+                                <div class="module-stats">
+                                    <span><i class="fas fa-file-alt"></i> 12 Reports</span>
+                                </div>
+                            </a>
+                            
+                            <a href="pages/settings.html" class="module-card">
+                                <div class="module-icon">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <h3>Settings</h3>
+                                <p>System configuration and user management</p>
+                                <div class="module-stats">
+                                    <span><i class="fas fa-users-cog"></i> Admin</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-area">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="footer-text">
+                        <p>&copy; 2025 Office Management System. All rights reserved.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Help Center</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide preloader
+            setTimeout(function() {
+                document.getElementById('preloader').style.display = 'none';
+            }, 1000);
+            
+            // Mobile menu toggle
+            document.querySelector('.menu-toggle').addEventListener('click', function() {
+                document.querySelector('.sidebar-area').classList.toggle('active');
+            });
+            
+            // Module card hover effect
+            document.querySelectorAll('.module-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Dropdown functionality
+            document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const menu = this.nextElementSibling;
+                    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+                });
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.dropdown')) {
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                        menu.style.display = 'none';
+                    });
+                }
+            });
+            
+            // Add menu toggle button for mobile
+            if (window.innerWidth < 992) {
+                const header = document.querySelector('.header-area .container .row');
+                const menuToggleBtn = document.createElement('button');
+                menuToggleBtn.className = 'menu-toggle';
+                menuToggleBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                menuToggleBtn.style.cssText = 'background: none; border: none; font-size: 1.5rem; color: #5a6268; margin-right: 15px;';
+                
+                document.querySelector('.header-right').prepend(menuToggleBtn);
+                
+                menuToggleBtn.addEventListener('click', function() {
+                    document.querySelector('.sidebar-area').classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

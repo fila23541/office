@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approvals - OMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/approvals.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="error-handler.js"></script>
+    <script src="auth.js"></script>
+    <script src="main.js"></script>
+</head>
+<body>
+    
+    <header class="site-header">
+        <img src="../assets/images/logo.png" alt="Logo" class="logo">
+        <h1>Office Management System - Approvals</h1>
+    </header>
+    
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="../dashboard.html">Dashboard</a></li>
+                <li><a href="operations.html">Operations</a></li>
+                <li><a href="hr.html">HR</a></li>
+                <li><a href="finance.html">Finance</a></li>
+                  <li><a href="approvals.html">Approvals <span id="approvalBadge" class="notification-badge">0</span></a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main">
+        <div class="header-action">
+            <h2><i class="fas fa-clipboard-check"></i> MD/DMD Approvals Dashboard</h2>
+            <div class="header-controls">
+                <div class="user-info">
+                    <span id="userRoleDisplay">MD</span>
+                    <span id="userNameDisplay">John Smith</span>
+                </div>
+                <div class="filter-controls">
+                    <select id="filterStatus" class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="escalated">Escalated</option>
+                    </select>
+                    <select id="filterType" class="filter-select">
+                        <option value="all">All Types</option>
+                        <option value="payment">Payment Requests</option>
+                        <option value="purchase">Purchase Orders</option>
+                        <option value="contract">Contracts</option>
+                        <option value="hr">HR Requests</option>
+                        <option value="expense">Expense Claims</option>
+                    </select>
+                    <input type="date" id="filterDate" class="filter-select">
+                    <button id="refreshBtn" class="action-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card pending">
+                <div class="card-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="card-content">
+                    <h3 id="pendingCount">0</h3>
+                    <p>Pending Approvals</p>
+                </div>
+            </div>
+            <div class="summary-card today">
+                <div class="card-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="card-content">
+                    <h3 id="todayCount">0</h3>
+                    <p>Due Today</p>
+                </div>
+            </div>
+            <div class="summary-card escalated">
+                <div class="card-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="card-content">
+                    <h3 id="escalatedCount">0</h3>
+                    <p>Escalated</p>
+                </div>
+            </div>
+            <div class="summary-card total">
+                <div class="card-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="card-content">
+                    <h3 id="totalCount">0</h3>
+                    <p>Total This Month</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs for different approval types -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="all">All Requests</button>
+                <button class="tab-btn" data-tab="payment">Payment Requests</button>
+                <button class="tab-btn" data-tab="purchase">Purchase Orders</button>
+                <button class="tab-btn" data-tab="contract">Contracts</button>
+                <button class="tab-btn" data-tab="hr">HR Requests</button>
+            </div>
+        </div>
+
+        <!-- Approvals Table -->
+        <div class="table-container">
+            <table id="approvalsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Department</th>
+                        <th>Amount</th>
+                        <th>Requested By</th>
+                        <th>Request Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="approvalsTableBody">
+                    <!-- Dynamic content will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button id="prevBtn" class="pagination-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+            <span id="pageInfo">Page 1 of 1</span>
+            <button id="nextBtn" class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </main>
+
+    <!-- Approval Detail Modal -->
+    <div id="approvalDetailModal" class="modal">
+        <div class="modal-content approval-modal">
+            <div class="modal-header">
+                <h3 id="approvalTitle">Approval Details</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body" id="approvalDetailContent">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Approval Action Modal -->
+    <div id="approvalActionModal" class="modal">
+        <div class="modal-content action-modal">
+            <div class="modal-header">
+                <h3 id="actionTitle">Take Action</h3>
+                <span class="close-btn action-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="actionContent">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Approval Modal -->
+    <div id="bulkApprovalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Bulk Approval</h3>
+                <span class="close-btn bulk-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="bulkSelectionCount">0 items selected</p>
+                <div class="bulk-actions">
+                    <button onclick="processBulkAction('approve')" class="primary-btn"><i class="fas fa-check"></i> Approve Selected</button>
+                    <button onclick="processBulkAction('reject')" class="secondary-btn reject-btn"><i class="fas fa-times"></i> Reject Selected</button>
+                    <button onclick="processBulkAction('escalate')" class="secondary-btn escalate-btn"><i class="fas fa-arrow-up"></i> Escalate Selected</button>
+                </div>
+                <div id="bulkCommentsSection" style="display: none;">
+                    <label for="bulkComments">Comments (will apply to all selected):</label>
+                    <textarea id="bulkComments" rows="3" placeholder="Enter your comments..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Modal -->
+    <div id="printModal" class="modal">
+        <div class="modal-content print-modal">
+            <div class="modal-header">
+                <h3>Print Approval Report</h3>
+                <span class="close-btn print-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="print-options">
+                    <div class="print-option">
+                        <input type="radio" id="printSelected" name="printOption" value="selected">
+                        <label for="printSelected">Print Selected Items</label>
+                    </div>
+                    <div class="print-option">
+                        <input type="radio" id="printFiltered" name="printOption" value="filtered" checked>
+                        <label for="printFiltered">Print Filtered Results</label>
+                    </div>
+                    <div class="print-option">
+                        <input type="radio" id="printAll" name="printOption" value="all">
+                        <label for="printAll">Print All</label>
+                    </div>
+                </div>
+                <div class="print-format">
+                    <label>Format:</label>
+                    <select id="printFormat">
+                        <option value="detailed">Detailed Report</option>
+                        <option value="summary">Summary Report</option>
+                        <option value="approval-sheet">Approval Sheet</option>
+                    </select>
+                </div>
+                <button onclick="generatePrintReport()" class="primary-btn"><i class="fas fa-print"></i> Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/approvals.js"></script>
+</body>
+</html>
